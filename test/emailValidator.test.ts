@@ -7,4 +7,10 @@ describe('Email Validation', () => {
     test('Doit refuser si l\'adresse contient un espace', () => {
         expect(validateEmail('amine @vinci.be')).toBe(false);
     });
+    test('Doit refuser s\'il n\'y a rien avant le @', () => {
+        expect(validateEmail('@vinci.be')).toBe(false);
+    });
+    test('Doit refuser s\'il n\'y a rien après le @', () => {
+        expect(validateEmail('moi@')).toBe(false);
+    });
 });
